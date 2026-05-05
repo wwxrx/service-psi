@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>内部系统</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-page">
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <header class="dashboard-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="logo-icon-sm">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="8" fill="#1a73e8" />
+              <path
+                d="M10 18L16 24L26 12"
+                stroke="white"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <span class="brand-name">学习平台</span>
+        </div>
+        <div class="header-user" id="headerUser">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span class="user-name" id="headerUserName">用户</span>
+          <button class="btn-logout" id="logoutBtn" title="退出登录">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M7 17H4C3.44772 17 3 16.5523 3 16V4C3 3.44772 3.44772 3 4 3H7"
+                stroke="#5f6368"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M13 14L17 10L13 6"
+                stroke="#5f6368"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M17 10H7"
+                stroke="#5f6368"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 主体区域（侧边栏 + 内容区） ==================== -->
+    <div class="dashboard-body">
+      <!-- ===== 左侧侧边栏 ===== -->
+      <aside class="sidebar" id="sidebar">
+        <!-- 主页按钮 -->
+        <button class="sidebar-btn active" id="sidebarHome" title="主页">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M2 10L10 3L18 10"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M4 8.5V16C4 16.5523 4.44772 17 5 17H15C15.5523 17 16 16.5523 16 16V8.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="sidebar-label">主页</span>
+        </button>
+        <!-- 用户组管理按钮（所有登录用户可见） -->
+        <button class="sidebar-btn" id="sidebarGroups" title="用户组管理">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle
+              cx="7"
+              cy="6"
+              r="3"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="13"
+              cy="6"
+              r="3"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M1 16C1 13.2386 3.23858 11 6 11H8C10.7614 11 13 13.2386 13 16"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M13 16C13 13.7909 14.7909 12 17 12C19.2091 12 21 13.7909 21 16"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              opacity="0.5"
+            />
+          </svg>
+          <span class="sidebar-label">用户组</span>
+        </button>
+        <!-- 用户管理按钮（仅管理员可见） -->
+        <button
+          class="sidebar-btn"
+          id="sidebarUserManage"
+          title="用户管理"
+          style="display: none"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle
+              cx="10"
+              cy="6"
+              r="4"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M3 18C3 14.6863 6.13401 12 10 12C13.866 12 17 14.6863 17 18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="sidebar-label">用户管理</span>
+        </button>
+      </aside>
+
+      <!-- ===== 右侧内容区 ===== -->
+      <main class="dashboard-main">
+        <!-- 主页视图 -->
+        <div class="page-view" id="pageViewHome">
+          <section class="welcome-banner">
+            <div class="banner-text">
+              <h2 id="welcomeMessage">欢迎回来！</h2>
+              <p>这是您的个人控制台，您可以在这里查看账号信息和所属用户组。</p>
+            </div>
+            <div class="banner-decoration">
+              <svg width="120" height="80" viewBox="0 0 120 80" fill="none">
+                <rect
+                  x="10"
+                  y="15"
+                  width="45"
+                  height="50"
+                  rx="6"
+                  fill="rgba(26,115,232,0.1)"
+                  stroke="rgba(26,115,232,0.3)"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="22"
+                  y="27"
+                  width="21"
+                  height="4"
+                  rx="2"
+                  fill="rgba(26,115,232,0.4)"
+                />
+                <rect
+                  x="22"
+                  y="36"
+                  width="14"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(26,115,232,0.25)"
+                />
+                <rect
+                  x="22"
+                  y="44"
+                  width="18"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(26,115,232,0.25)"
+                />
+                <rect
+                  x="65"
+                  y="15"
+                  width="45"
+                  height="50"
+                  rx="6"
+                  fill="rgba(52,168,83,0.1)"
+                  stroke="rgba(52,168,83,0.3)"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="77"
+                  cy="30"
+                  r="8"
+                  stroke="rgba(52,168,83,0.4)"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M74 33L77 36L83 29"
+                  stroke="rgba(52,168,83,0.5)"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="77"
+                  y="42"
+                  width="21"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(52,168,83,0.25)"
+                />
+              </svg>
+            </div>
+          </section>
+          <div class="cards-grid">
+            <section class="dashboard-card user-info-card">
+              <div class="card-header">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <circle
+                    cx="10"
+                    cy="7"
+                    r="4"
+                    stroke="#1a73e8"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M3 18C3 14.6863 6.13401 12 10 12C13.866 12 17 14.6863 17 18"
+                    stroke="#1a73e8"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <h3>个人信息</h3>
+              </div>
+              <div class="card-body" id="userInfoBody">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-line medium"></div>
+              </div>
+            </section>
+            <section class="dashboard-card groups-card">
+              <div class="card-header">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <circle
+                    cx="7"
+                    cy="6"
+                    r="3"
+                    stroke="#34a853"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="13"
+                    cy="6"
+                    r="3"
+                    stroke="#34a853"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M1 16C1 13.2386 3.23858 11 6 11H8C10.7614 11 13 13.2386 13 16"
+                    stroke="#34a853"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M13 16C13 13.7909 14.7909 12 17 12C19.2091 12 21 13.7909 21 16"
+                    stroke="#34a853"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    opacity="0.5"
+                  />
+                </svg>
+                <h3>所属用户组</h3>
+              </div>
+              <div class="card-body" id="groupsBody">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+              </div>
+            </section>
+            <section class="dashboard-card actions-card">
+              <div class="card-header">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7"
+                    stroke="#ea4335"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M10 7V10.5L12.5 12"
+                    stroke="#ea4335"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <h3>快捷操作</h3>
+              </div>
+              <div class="card-body quick-actions">
+                <button class="action-btn" onclick="alert('功能开发中...')">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    /></svg
+                  >新建项目
+                </button>
+                <button class="action-btn" onclick="alert('功能开发中...')">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <rect
+                      x="3"
+                      y="3"
+                      width="14"
+                      height="14"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M7 8L10 11L13 8"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >查看报表
+                </button>
+                <button class="action-btn" onclick="alert('功能开发中...')">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="10" cy="10" r="2" fill="currentColor" />
+                    <path
+                      d="M10 3V5M10 15V17M3 10H5M15 10H17"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    /></svg
+                  >系统设置
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ==================== 用户组管理页面视图 ==================== -->
+        <div class="page-view" id="pageViewGroups">
+          <div class="group-manage-layout">
+            <!-- 左侧树形面板 -->
+            <div class="group-tree-panel">
+              <div class="group-tree-panel-header">
+                <span class="panel-title">用户组列表</span>
+                <!-- 新增根组按钮（仅管理员可见） -->
+                <button
+                  class="btn-icon-only"
+                  id="btnAddRootGroup"
+                  title="新增根用户组"
+                  style="display: none"
+                >
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <!-- 树搜索框 -->
+              <div class="tree-search-wrapper">
+                <input
+                  type="text"
+                  class="tree-search-input"
+                  id="groupTreeSearch"
+                  placeholder="搜索用户组..."
+                />
+              </div>
+              <!-- 树容器 -->
+              <div class="tree-container" id="groupTreeContainer">
+                <p class="tree-empty-text">加载中...</p>
+              </div>
+            </div>
+            <!-- 右侧用户列表面板 -->
+            <div class="group-users-panel">
+              <div class="group-users-panel-header">
+                <span class="panel-title" id="groupUsersTitle"
+                  >用户组下用户</span
+                >
+                <span class="group-users-count" id="groupUsersCount"
+                  >0 位成员</span
+                >
+              </div>
+              <div class="group-users-table-wrapper">
+                <table class="user-table">
+                  <thead>
+                    <tr>
+                      <th>用户名</th>
+                      <th>手机号</th>
+                      <th>状态</th>
+                      <th>管理员</th>
+                    </tr>
+                  </thead>
+                  <tbody id="groupUsersTableBody">
+                    <!-- 数据由 JS 动态渲染 -->
+                  </tbody>
+                </table>
+                <div
+                  class="table-empty"
+                  id="groupUsersEmpty"
+                  style="display: block; padding: 40px 20px"
+                >
+                  请从左侧选择一个用户组查看成员
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 用户管理页面视图 ==================== -->
+        <div class="page-view" id="pageViewUserManage">
+          <div class="user-manage-header">
+            <div class="user-manage-title">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle
+                  cx="10"
+                  cy="6"
+                  r="4"
+                  stroke="#1a73e8"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M3 18C3 14.6863 6.13401 12 10 12C13.866 12 17 14.6863 17 18"
+                  stroke="#1a73e8"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                /></svg
+              >用户管理
+            </div>
+            <div class="user-search-wrapper">
+              <svg
+                class="user-search-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <circle
+                  cx="9"
+                  cy="9"
+                  r="6"
+                  stroke="#5f6368"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M13 13L18 18"
+                  stroke="#5f6368"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="text"
+                class="user-search-input"
+                id="userSearchInput"
+                placeholder="搜索用户名或手机号..."
+              />
+            </div>
+            <button class="btn-user-create" id="btnCreateUser">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M10 4V16M4 10H16"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                /></svg
+              >新增用户
+            </button>
+          </div>
+          <div class="user-table-wrapper">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>用户名</th>
+                  <th>手机号</th>
+                  <th>状态</th>
+                  <th>管理员</th>
+                  <th>用户组</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+            <div class="table-pagination" id="tablePagination">
+              <span id="paginationInfo">共 0 条</span>
+              <div class="pagination-btns" id="paginationBtns"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================== 用户管理模态框 ==================== -->
+    <div class="modal-overlay" id="userModal">
+      <div class="modal-content">
+        <h3 class="modal-title" id="modalTitle">新增用户</h3>
+        <form class="modal-form" id="userForm" novalidate>
+          <div class="input-group">
+            <label for="modalUsername" class="input-label">用户名</label>
+            <input
+              type="text"
+              id="modalUsername"
+              class="input-field"
+              style="padding-left: 14px"
+              placeholder="3-30个字符"
+              required
+              minlength="3"
+              maxlength="30"
+            />
+          </div>
+          <div class="input-group">
+            <label for="modalPhonenumber" class="input-label">手机号</label>
+            <input
+              type="tel"
+              id="modalPhonenumber"
+              class="input-field"
+              style="padding-left: 14px"
+              placeholder="请输入手机号码"
+              required
+              maxlength="20"
+            />
+          </div>
+          <div class="input-group">
+            <label for="modalPassword" class="input-label">密码</label>
+            <input
+              type="password"
+              id="modalPassword"
+              class="input-field"
+              style="padding-left: 14px"
+              placeholder="新增时必填，编辑时留空则不修改"
+            />
+          </div>
+          <div class="modal-checkbox-row">
+            <input type="checkbox" id="modalIsAdmin" />
+            <label for="modalIsAdmin">设为管理员</label>
+          </div>
+          <div class="input-group">
+            <label class="input-label">分配用户组</label>
+            <div class="group-checkbox-group" id="groupCheckboxGroup">
+              <span class="group-loading-text">加载中...</span>
+            </div>
+          </div>
+          <div
+            class="form-message"
+            id="modalFormMessage"
+            style="display: none"
+          ></div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="btnModalCancel">
+              取消
+            </button>
+            <button type="submit" class="btn-modal-primary" id="btnModalSubmit">
+              保存
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== 用户组管理模态框 ==================== -->
+    <div class="modal-overlay" id="groupModal">
+      <div class="modal-content">
+        <h3 class="modal-title" id="groupModalTitle">新增用户组</h3>
+        <form class="modal-form" id="groupForm" novalidate>
+          <!-- 隐藏字段：记录当前编辑的组 ID -->
+          <input type="hidden" id="groupModalId" value="" />
+          <!-- 隐藏字段：记录父组 ID -->
+          <input type="hidden" id="groupModalParentId" value="" />
+          <div class="input-group">
+            <label for="groupModalName" class="input-label">用户组名称</label>
+            <input
+              type="text"
+              id="groupModalName"
+              class="input-field"
+              style="padding-left: 14px"
+              placeholder="请输入用户组名称"
+              required
+              maxlength="50"
+            />
+          </div>
+          <div class="input-group">
+            <label for="groupModalDesc" class="input-label">描述（可选）</label>
+            <input
+              type="text"
+              id="groupModalDesc"
+              class="input-field"
+              style="padding-left: 14px"
+              placeholder="简要描述该用户组的用途"
+            />
+          </div>
+          <!-- 父组信息提示 -->
+          <div
+            class="form-message info"
+            id="groupModalParentInfo"
+            style="display: none"
+          ></div>
+          <div
+            class="form-message"
+            id="groupModalFormMessage"
+            style="display: none"
+          ></div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn-secondary"
+              id="btnGroupModalCancel"
+            >
+              取消
+            </button>
+            <button
+              type="submit"
+              class="btn-modal-primary"
+              id="btnGroupModalSubmit"
+            >
+              保存
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast 提示容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 引入 JS 文件 -->
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/user-manage.js"></script>
+    <script src="js/group-manage.js"></script>
+  </body>
+</html>
